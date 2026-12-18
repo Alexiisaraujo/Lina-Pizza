@@ -1,13 +1,19 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "SUBSTITUA_PELO_EMAIL_ADMIN";
+    }
+
     match /siteConfig/public {
-      // O site precisa ler os textos e as configurações publicados.
       allow read: if true;
-      // Somente a conta administrativa definida aqui pode alterar o site.
-      // TROQUE o e-mail abaixo pelo e-mail exato criado no Firebase Authentication.
-      allow create, update, delete: if request.auth != null
-        && request.auth.token.email == "COLOQUE_SEU_EMAIL_ADMIN_AQUI";
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Bloqueia qualquer outro documento não previsto.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

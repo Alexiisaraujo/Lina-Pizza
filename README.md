@@ -66,14 +66,14 @@ A parceria para revendedores deve ser iniciada somente após combinar disponibil
 O texto foi escrito a partir das informações fornecidas: origem argentina, chegada a Curitiba com uma mala e muitos sonhos, e homenagem à mãe pelo nome LINA. Revise os detalhes autobiográficos antes da publicação final.
 
 
-## Publicación en Vercel y acceso al administrador
+## Correções do painel e Vercel
 
-- Este proyecto es estático: importa todos los archivos de esta carpeta raíz a tu repositorio Git.
-- `vercel.json` configura la ruta limpia `/admin` para servir `admin.html`.
-- Después del despliegue, el panel estará en `https://lina-pizza.vercel.app/admin`.
-- El sitio público seguirá estando en `https://lina-pizza.vercel.app/`.
-- En Firebase Authentication debe estar habilitado el proveedor Email/Password y debe existir el usuario administrador.
-- En Firebase Console > Authentication > Settings > Authorized domains, verifica que `lina-pizza.vercel.app` esté autorizado.
-- Publica las reglas de `firestore.rules` en Firebase Console > Firestore Database > Rules.
-
-Si ya tienes un proyecto Vercel conectado al repositorio, basta con subir los archivos actualizados y esperar el nuevo despliegue.
+- Acesse o administrador em `https://lina-pizza.vercel.app/admin`.
+- O arquivo `vercel.json` encaminha `/admin` para `admin.html`.
+- `admin.html` usa `<base href="/">` e caminhos absolutos para que CSS, imagens e módulos Firebase carreguem corretamente na rota sem extensão.
+- O atributo HTML `hidden` agora é respeitado pelo CSS. Isso evita que a tela de login e o painel apareçam juntos por conflito entre `display:grid` e `hidden`.
+- O painel mostra mensagens mais claras para erros de autenticação, domínio não autorizado e regras do Firestore.
+- O botão de salvar indica quando está publicando e impede envios duplicados.
+- Antes de publicar as regras, substitua `SUBSTITUA_PELO_EMAIL_ADMIN` pelo e-mail exato do usuário administrador do Firebase Authentication.
+- Em Firebase Authentication > Settings > Authorized domains, confirme `lina-pizza.vercel.app`.
+- No Vercel, publique todos os arquivos na raiz do repositório. Não é necessário configurar Build Command para este site estático.

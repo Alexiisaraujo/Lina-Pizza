@@ -1,5 +1,5 @@
 /* Site público LINA PIZZA: conteúdo remoto, WhatsApp, navegação e animações. */
-import { db } from "./firebase-config.js";
+import { db } from "/firebase-config.js";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
 
 const DEFAULT_CONFIG = {

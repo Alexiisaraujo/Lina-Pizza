@@ -5,5 +5,27 @@
 @media(max-width:560px){.login-card{padding:28px}.topbar{align-items:flex-start;gap:10px;flex-direction:column}.welcome{padding:25px}.welcome-mark{font-size:65px}.stats{grid-template-columns:1fr}.form-grid,.toggle-list{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.card-heading{align-items:flex-start;flex-direction:column}.theme-options{flex-direction:column}.theme-option{width:100%}}
 
 /* Marca gráfica carregada do arquivo logo.png na raiz do projeto. */
-.admin-logo img{display:block;width:190px;max-height:70px;object-fit:contain}
+.admin-logo img{display:block;width:160px;max-height:58px;object-fit:contain}
 .connection-info{padding:18px 20px;margin:18px 0;background:rgba(217,170,88,.07);border:1px solid rgba(217,170,88,.22);border-radius:12px;line-height:2;color:#e9dfcf}.connection-info strong{color:#d9aa58}.connection-info code{color:#f2d69d}
+
+
+/* Correções críticas: atributos hidden devem prevalecer sobre display do layout. */
+[hidden] { display: none !important; }
+.admin-logo img { width: 190px; max-height: 76px; }
+.login-card .admin-logo { min-height: 76px; }
+.login-card .admin-logo img { width: min(240px, 100%); max-height: 88px; }
+.sidebar .admin-logo img { width: 175px; max-height: 70px; }
+button:disabled { opacity: .65; cursor: wait; }
+.login-error { min-height: 18px; }
+@media (max-width: 850px) {
+  .admin-layout { display: block; }
+  .sidebar { position: relative; width: 100%; }
+  .sidebar nav { flex-wrap: nowrap; }
+  .admin-main { max-width: none; }
+}
+@media (max-width: 560px) {
+  .login-card { width: min(440px, 100%); }
+  .admin-main { padding: 20px 14px; }
+  .stats { grid-template-columns: 1fr; }
+  .toggle-list { grid-template-columns: 1fr; }
+}
